@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Algorithm Checkpoint</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Algorithm Checkpoint</h1>
+
+    <h2>Problem 1: Sum of Distinct Elements</h2>
+    <p>
+        Given two sets of elements stored in arrays, this algorithm finds the sum of
+        all distinct elements present in either of the two sets.
+    </p>
+
+    <h3>Algorithm: Sum_Distinct_Elements</h3>
+    <pre>
+Initialize sum ← 0
+
+For each element A[i] in array A
+    found ← false
+    For each element B[j] in array B
+        If A[i] = B[j] then
+            found ← true
+        End If
+    End For
+    If found = false then
+        sum ← sum + A[i]
+    End If
+End For
+
+For each element B[j] in array B
+    found ← false
+    For each element A[i] in array A
+        If B[j] = A[i] then
+            found ← true
+        End If
+    End For
+    If found = false then
+        sum ← sum + B[j]
+    End If
+End For
+
+Display sum
+    </pre>
+
+    <h2>Problem 2: Dot Product and Orthogonal Vectors</h2>
+
+    <h3>Procedure: dot_product</h3>
+    <p>
+        This procedure computes the dot (scalar) product of two vectors.
+    </p>
+
+    <pre>
+Procedure dot_product(v1, v2, n, ps)
+    ps ← 0
+    For i ← 0 to n - 1
+        ps ← ps + (v1[i] * v2[i])
+    End For
+End Procedure
+    </pre>
+
+    <h3>Algorithm Using the Procedure</h3>
+    <pre>
+Read number of vector pairs k
+
+For each pair
+    Read vectors v1 and v2
+    Call dot_product(v1, v2, n, ps)
+
+    If ps = 0 then
+        Display "Vectors are orthogonal"
+    Else
+        Display "Vectors are not orthogonal"
+    End If
+End For
+    </pre>
+
+    <h3>Function Version: dot_product</h3>
+    <pre>
+Function dot_product(v1, v2, n)
+    ps ← 0
+    For i ← 0 to n - 1
+        ps ← ps + (v1[i] * v2[i])
+    End For
+    Return ps
+End Function
+    </pre>
+
+    <h3>Algorithm Using the Function</h3>
+    <pre>
+Read number of vector pairs k
+
+For each pair
+    Read vectors v1 and v2
+    result ← dot_product(v1, v2, n)
+
+    If result = 0 then
+        Display "Vectors are orthogonal"
+    Else
+        Display "Vectors are not orthogonal"
+    End If
+End For
+    </pre>
+
+</body>
+</html>
